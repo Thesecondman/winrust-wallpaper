@@ -1,0 +1,8 @@
+name = "Bing Wallpaper Rotation"
+description = "Rotate Bing's China-region wallpapers hourly on the WinRust desktop. Use the tray to skip or pause, with UHD downloads and a local cache for offline use. The interface is in Chinese."
+category = "Mods"
+version = "1.0.0"
+download = "https://github.com/Thesecondman/winrust-wallpaper/releases/download/v1.0.0/winrust-wallpaper-windows-x64.zip"
+sha256 = "ce3be836b0d87f5cc7f0c7f0051928e38fc073b153d70409470c887d2618c2be"
+icon = "src/active.png"
+permissions = ["Downloads image lists and wallpapers from Bing", "Reads and changes the Windows desktop wallpaper", "Stores pictures, logs and the original wallpaper path in LocalAppData", "Installs per-user WinRust startup and search commands and updates the tray pin list if present"]
