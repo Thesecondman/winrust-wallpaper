@@ -1,0 +1,6 @@
+# name: 必应精选壁纸轮播
+# description: 自动更新必应中国区精选图，离线时使用缓存
+startup 必应精选壁纸轮播 = "%LOCALAPPDATA%\WinRust\bing-rotation\BingRotation.exe" --run
+command 壁纸 下一张 = "%LOCALAPPDATA%\WinRust\bing-rotation\BingRotation.exe" --next
+command 壁纸 暂停轮播 = "%LOCALAPPDATA%\WinRust\bing-rotation\BingRotation.exe" --pause
+command 壁纸 恢复轮播 = "%LOCALAPPDATA%\WinRust\bing-rotation\BingRotation.exe" --resume

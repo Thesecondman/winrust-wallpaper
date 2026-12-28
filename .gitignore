@@ -1,0 +1,9 @@
+/target/
+/package/
+/BingPictures.cs
+/Rotation.cs
+/WallpaperTray.cs
+*.exe
+*.log
+*.ini
+/pictures/

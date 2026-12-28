@@ -1,0 +1,43 @@
+name: Windows x64
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Set up stable Rust
+        run: rustup toolchain install stable --profile minimal --component clippy,rustfmt --no-self-update
+      - name: Check formatting
+        run: cargo +stable fmt --check
+      - name: Lint
+        run: cargo +stable clippy --locked --all-targets --release -- -D warnings
+      - name: Test
+        run: cargo +stable test --locked --release
+      - name: Build
+        run: cargo +stable build --locked --release
+      - name: Package the command mod
+        shell: pwsh
+        run: |
+          $errors = $null
+          [void][System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path install.ps1).Path, [ref]$null, [ref]$errors)
+          if ($errors) { throw $errors }
+          New-Item -ItemType Directory -Path package | Out-Null
+          Copy-Item -LiteralPath target/release/bing-rotation.exe -Destination package/BingRotation.exe
+          Copy-Item -LiteralPath install.ps1,bing-rotation.txt,README.md -Destination package
+          Get-FileHash -LiteralPath package/BingRotation.exe | Format-List
+      - uses: actions/upload-artifact@v7
+        with:
+          name: winrust-wallpaper-windows-x64
+          path: package/
+          if-no-files-found: error
